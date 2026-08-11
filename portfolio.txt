@@ -1,0 +1,4 @@
+Stock: AAPL
+Price: 180
+Quantity: 4
+Total Investment: 720

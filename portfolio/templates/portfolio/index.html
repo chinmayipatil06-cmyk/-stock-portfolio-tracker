@@ -1,0 +1,1178 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Stock Portfolio Tracker</title>
+
+
+    <style>
+
+        /* ========================================
+           RESET
+        ======================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+
+        /* ========================================
+           BODY
+        ======================================== */
+
+        body {
+            min-height: 100vh;
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+
+        /* ========================================
+           NAVBAR
+        ======================================== */
+
+        .navbar {
+            background: #111827;
+            color: white;
+
+            padding: 18px 8%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+
+        .nav-text {
+            font-size: 14px;
+            color: #d1d5db;
+        }
+
+
+        /* ========================================
+           MAIN CONTAINER
+        ======================================== */
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+
+            margin: 45px auto;
+        }
+
+
+        /* ========================================
+           PAGE HEADING
+        ======================================== */
+
+        .heading {
+            text-align: center;
+
+            margin-bottom: 35px;
+        }
+
+
+        .heading h1 {
+            font-size: 36px;
+
+            margin-bottom: 10px;
+
+            color: #111827;
+        }
+
+
+        .heading p {
+            color: #6b7280;
+
+            font-size: 16px;
+        }
+
+
+        /* ========================================
+           DASHBOARD
+        ======================================== */
+
+        .dashboard {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 25px;
+        }
+
+
+        /* ========================================
+           CARD
+        ======================================== */
+
+        .card {
+
+            background: white;
+
+            border-radius: 15px;
+
+            padding: 30px;
+
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+
+        .card h2 {
+
+            margin-bottom: 25px;
+
+            font-size: 21px;
+
+            color: #111827;
+        }
+
+
+        /* ========================================
+           FORM
+        ======================================== */
+
+        .form-group {
+
+            margin-bottom: 20px;
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            font-weight: 600;
+
+            font-size: 14px;
+        }
+
+
+        .form-group input {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: 1px solid #d1d5db;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+
+            outline: none;
+
+            transition: 0.3s;
+        }
+
+
+        .form-group input:focus {
+
+            border-color: #2563eb;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(37, 99, 235, 0.1);
+        }
+
+
+        /* ========================================
+           ADD BUTTON
+        ======================================== */
+
+        .calculate-btn {
+
+            width: 100%;
+
+            padding: 14px;
+
+            background: #2563eb;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 8px;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .calculate-btn:hover {
+
+            background: #1d4ed8;
+
+            transform: translateY(-1px);
+        }
+
+
+        /* ========================================
+           AVAILABLE STOCKS
+        ======================================== */
+
+        .stock-list {
+
+            display: grid;
+
+            gap: 12px;
+        }
+
+
+        .stock-item {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            background: #f8fafc;
+
+            padding: 14px 16px;
+
+            border-radius: 9px;
+
+            border: 1px solid #e5e7eb;
+
+            transition: 0.2s;
+        }
+
+
+        .stock-item:hover {
+
+            transform: translateX(3px);
+
+            border-color: #2563eb;
+        }
+
+
+        .stock-name {
+
+            font-weight: bold;
+        }
+
+
+        .stock-price {
+
+            color: #2563eb;
+
+            font-weight: bold;
+        }
+
+
+        /* ========================================
+           PORTFOLIO CARD
+        ======================================== */
+
+        .result-card {
+
+            margin-top: 25px;
+        }
+
+
+        /* ========================================
+           TABLE CONTAINER
+        ======================================== */
+
+        .table-container {
+
+            width: 100%;
+
+            overflow-x: auto;
+
+            -webkit-overflow-scrolling: touch;
+        }
+
+
+        /* ========================================
+           TABLE
+        ======================================== */
+
+        .result-table {
+
+            width: 100%;
+
+            min-width: 650px;
+
+            border-collapse: collapse;
+
+            margin-top: 15px;
+        }
+
+
+        .result-table th,
+        .result-table td {
+
+            padding: 14px;
+
+            text-align: left;
+
+            border-bottom:
+                1px solid #e5e7eb;
+        }
+
+
+        .result-table th {
+
+            background: #f8fafc;
+
+            font-size: 14px;
+
+            color: #374151;
+        }
+
+
+        .result-table tr:hover {
+
+            background: #f9fafb;
+        }
+
+
+        /* ========================================
+           REMOVE BUTTON
+        ======================================== */
+
+        .remove-btn {
+
+            display: inline-block;
+
+            background: #ef4444;
+
+            color: white;
+
+            padding: 8px 12px;
+
+            border-radius: 6px;
+
+            text-decoration: none;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+
+        .remove-btn:hover {
+
+            background: #dc2626;
+
+            transform: translateY(-1px);
+        }
+
+
+        /* ========================================
+           TOTAL INVESTMENT
+        ======================================== */
+
+        .total-box {
+
+            margin-top: 20px;
+
+            padding: 22px;
+
+            background: #eff6ff;
+
+            border-radius: 10px;
+
+            text-align: center;
+
+            border: 1px solid #dbeafe;
+        }
+
+
+        .total-box p {
+
+            color: #6b7280;
+
+            margin-bottom: 6px;
+
+            font-size: 15px;
+        }
+
+
+        .total-box h2 {
+
+            color: #2563eb;
+
+            font-size: 32px;
+
+            margin: 0;
+        }
+
+
+        /* ========================================
+           DOWNLOAD BUTTONS
+        ======================================== */
+
+        .download-buttons {
+
+            display: flex;
+
+            gap: 15px;
+
+            margin-top: 20px;
+        }
+
+
+        .download-btn {
+
+            flex: 1;
+
+            text-align: center;
+
+            padding: 13px;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+
+        /* TXT */
+
+        .txt-btn {
+
+            background: #111827;
+
+            color: white;
+        }
+
+
+        .txt-btn:hover {
+
+            background: #1f2937;
+
+            transform: translateY(-1px);
+        }
+
+
+        /* CSV */
+
+        .csv-btn {
+
+            background: #16a34a;
+
+            color: white;
+        }
+
+
+        .csv-btn:hover {
+
+            background: #15803d;
+
+            transform: translateY(-1px);
+        }
+
+
+        /* ========================================
+           EMPTY PORTFOLIO
+        ======================================== */
+
+        .empty {
+
+            text-align: center;
+
+            padding: 30px;
+
+            color: #6b7280;
+        }
+
+
+        .empty h3 {
+
+            color: #374151;
+
+            margin-bottom: 8px;
+        }
+
+
+        /* ========================================
+           FOOTER
+        ======================================== */
+
+        footer {
+
+            text-align: center;
+
+            padding: 25px;
+
+            color: #6b7280;
+
+            font-size: 14px;
+        }
+
+
+        /* ========================================
+           TABLET
+        ======================================== */
+
+        @media (max-width: 900px) {
+
+            .container {
+
+                width: 92%;
+
+                margin: 35px auto;
+            }
+
+
+            .dashboard {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .card {
+
+                padding: 25px;
+            }
+
+        }
+
+
+        /* ========================================
+           MOBILE
+        ======================================== */
+
+        @media (max-width: 600px) {
+
+
+            body {
+
+                font-size: 14px;
+            }
+
+
+            /* Navbar */
+
+            .navbar {
+
+                padding: 16px 5%;
+
+                flex-direction: column;
+
+                gap: 8px;
+
+                text-align: center;
+            }
+
+
+            .logo {
+
+                font-size: 21px;
+            }
+
+
+            .nav-text {
+
+                font-size: 12px;
+            }
+
+
+            /* Container */
+
+            .container {
+
+                width: 94%;
+
+                margin: 25px auto;
+            }
+
+
+            /* Heading */
+
+            .heading {
+
+                margin-bottom: 25px;
+            }
+
+
+            .heading h1 {
+
+                font-size: 26px;
+
+                line-height: 1.3;
+            }
+
+
+            .heading p {
+
+                font-size: 14px;
+
+                line-height: 1.5;
+            }
+
+
+            /* Cards */
+
+            .card {
+
+                padding: 20px;
+
+                border-radius: 12px;
+            }
+
+
+            .card h2 {
+
+                font-size: 19px;
+
+                margin-bottom: 20px;
+            }
+
+
+            /* Inputs */
+
+            .form-group {
+
+                margin-bottom: 16px;
+            }
+
+
+            .form-group input {
+
+                padding: 12px;
+
+                font-size: 14px;
+            }
+
+
+            /* Add button */
+
+            .calculate-btn {
+
+                padding: 13px;
+
+                font-size: 14px;
+            }
+
+
+            /* Stocks */
+
+            .stock-item {
+
+                padding: 12px;
+            }
+
+
+            /* Portfolio */
+
+            .result-card {
+
+                margin-top: 20px;
+            }
+
+
+            /* Total */
+
+            .total-box {
+
+                padding: 18px;
+            }
+
+
+            .total-box h2 {
+
+                font-size: 27px;
+            }
+
+
+            /* Download buttons */
+
+            .download-buttons {
+
+                flex-direction: column;
+
+                gap: 10px;
+            }
+
+
+            .download-btn {
+
+                width: 100%;
+
+                padding: 12px;
+            }
+
+
+            /* Footer */
+
+            footer {
+
+                padding: 20px 10px;
+
+                font-size: 12px;
+            }
+
+        }
+
+
+        /* ========================================
+           SMALL MOBILE
+        ======================================== */
+
+        @media (max-width: 380px) {
+
+
+            .heading h1 {
+
+                font-size: 23px;
+            }
+
+
+            .card {
+
+                padding: 16px;
+            }
+
+
+            .card h2 {
+
+                font-size: 17px;
+            }
+
+
+            .logo {
+
+                font-size: 19px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+         NAVBAR
+    ====================================== -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            Stock<span>Tracker</span>
+
+        </div>
+
+
+        <div class="nav-text">
+
+            Portfolio Management System
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =====================================
+         MAIN
+    ====================================== -->
+
+    <main class="container">
+
+
+        <!-- PAGE HEADING -->
+
+        <div class="heading">
+
+            <h1>
+                Stock Portfolio Tracker
+            </h1>
+
+            <p>
+                Manage multiple stocks and calculate
+                your total investment in Indian Rupees.
+            </p>
+
+        </div>
+
+
+
+        <!-- =================================
+             DASHBOARD
+        ================================== -->
+
+        <div class="dashboard">
+
+
+            <!-- ADD STOCK -->
+
+            <div class="card">
+
+                <h2>
+                    📈 Add Investment
+                </h2>
+
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+
+                    <div class="form-group">
+
+                        <label for="stock">
+                            Stock Symbol
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="stock"
+                            name="stock"
+                            placeholder="Example: AAPL"
+                            autocomplete="off"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label for="quantity">
+                            Quantity
+                        </label>
+
+
+                        <input
+                            type="number"
+                            id="quantity"
+                            name="quantity"
+                            placeholder="Enter number of shares"
+                            min="1"
+                            required
+                        >
+
+                    </div>
+
+
+
+                    <button
+                        type="submit"
+                        class="calculate-btn"
+                    >
+
+                        + Add Stock
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+
+            <!-- AVAILABLE STOCKS -->
+
+            <div class="card">
+
+                <h2>
+                    💹 Available Stocks
+                </h2>
+
+
+                <div class="stock-list">
+
+
+                    {% for stock, price in stock_prices.items %}
+
+
+                    <div class="stock-item">
+
+                        <span class="stock-name">
+
+                            {{ stock }}
+
+                        </span>
+
+
+                        <span class="stock-price">
+
+                            ₹{{ price }}
+
+                        </span>
+
+                    </div>
+
+
+                    {% endfor %}
+
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================
+             PORTFOLIO
+        ================================== -->
+
+
+        {% if portfolio %}
+
+
+        <div class="card result-card">
+
+
+            <h2>
+                📊 My Portfolio
+            </h2>
+
+
+
+            <!-- TABLE -->
+
+            <div class="table-container">
+
+
+                <table class="result-table">
+
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Stock
+                            </th>
+
+                            <th>
+                                Price
+                            </th>
+
+                            <th>
+                                Quantity
+                            </th>
+
+                            <th>
+                                Investment
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+
+                    <tbody>
+
+
+                        {% for item in portfolio %}
+
+
+                        <tr>
+
+
+                            <td>
+
+                                <strong>
+                                    {{ item.stock }}
+                                </strong>
+
+                            </td>
+
+
+                            <td>
+
+                                ₹{{ item.price }}
+
+                            </td>
+
+
+                            <td>
+
+                                {{ item.quantity }}
+
+                            </td>
+
+
+                            <td>
+
+                                <strong>
+                                    ₹{{ item.total }}
+                                </strong>
+
+                            </td>
+
+
+                            <td>
+
+
+                                <a
+                                    href="?remove={{ item.stock }}"
+                                    class="remove-btn"
+                                    onclick="return confirm('Remove {{ item.stock }} from your portfolio?');"
+                                >
+
+                                    ❌ Remove
+
+                                </a>
+
+
+                            </td>
+
+
+                        </tr>
+
+
+                        {% endfor %}
+
+
+                    </tbody>
+
+
+                </table>
+
+            </div>
+
+
+
+            <!-- TOTAL -->
+
+            <div class="total-box">
+
+                <p>
+                    Total Investment Value
+                </p>
+
+
+                <h2>
+
+                    ₹{{ total }}
+
+                </h2>
+
+            </div>
+
+
+
+            <!-- DOWNLOAD -->
+
+            <div class="download-buttons">
+
+
+                <a
+                    href="{% url 'download_txt' %}"
+                    class="download-btn txt-btn"
+                >
+
+                    📁 Download TXT
+
+                </a>
+
+
+
+                <a
+                    href="{% url 'download_csv' %}"
+                    class="download-btn csv-btn"
+                >
+
+                    📄 Export CSV
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+        {% else %}
+
+
+        <!-- EMPTY PORTFOLIO -->
+
+        <div class="card result-card">
+
+            <div class="empty">
+
+                <h3>
+                    📊 Your Portfolio is Empty
+                </h3>
+
+                <p>
+                    Add your first stock using
+                    the form above.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        {% endif %}
+
+
+    </main>
+
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer>
+
+        © 2026 StockTracker
+        |
+        Django Portfolio Project
+
+    </footer>
+
+
+</body>
+
+</html>
